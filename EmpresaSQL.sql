@@ -11,6 +11,11 @@ go
 
 drop table if exists TDepartamento;
 drop table if exists TCargo;
+drop table if exists TEmpleadoProyecto;
+drop table if exists TProyecto;
+drop table if exists TEmpleado;
+drop table if exists TCargo;
+drop table if exists TDepartamento;
 
 
 create table TDepartamento(
@@ -108,7 +113,7 @@ create table TEmpleado(
 		nSucursalID int primary key identity(1,1),
 		cNombreSucursal varchar(100) not null,
 		cDireccion varchar(200),
-		cTelefono varchar(20),
+		cTelefono varchar(20)
 	)
 
 	go
@@ -141,6 +146,57 @@ go
 (1009, 'Linfeng', 'Ke', 4, 5, 1050),
 (1010, 'Gabriela', 'Macfield', 5, 1, 1600);
 go
+
+	insert into TProyecto(cNombreProyecto, fechaInicio, fechaFin) values
+('Proyecto Alpha', '2024-01-01', '2024-06-30'),
+('Proyecto Beta', '2024-02-01', '2024-07-31'),
+('Proyecto Gamma', '2024-03-01', '2024-08-31');
+
+go
+
+insert into TEmpleadoProyecto(nEmpleadoID, nProyectoID) values
+(1, 1),
+(2, 1),
+(3, 2),
+(4, 2),
+(5, 3),
+(6, 3),
+(7, 1),
+(8, 2),
+(9, 3),
+(10, 1);
+
+go 
+
+insert into TEmpleado
+(cNIF, cNombre, cApellido, nDepartamentoID, nCargoID, nSalario)
+values
+(1011, 'Franklin', 'Callejas', 1, 3, 1200);
+go
+
+
+insert into TEmpleado
+(cNIF, cNombre, cApellido, nDepartamentoID, nCargoID, nSalario, cEmail)
+values
+(1012, 'Andrea', 'Correa', 2, 2, 1300, 'andrea@empresa.com');
+go
+
+insert into TEmpleado
+(cNIF, cNombre, cApellido, nDepartamentoID, nCargoID, nSalario)
+values
+(1013, 'Claudio', 'Lanzas', 3, 4, 1000);
+go
+
+insert into TEmpleado
+(cNIF, cNombre, cApellido, nDepartamentoID, nCargoID, nSalario)
+values
+(1014, 'Maria', 'Rojas', 1, 1, 1500),
+(1015, 'Gadiel', 'Cabrera', 2, 3, 1200),
+(1016, 'Antonio', 'Vargas', 4, 2, 1100);
+go
+
+
+
 
 
 
