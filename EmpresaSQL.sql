@@ -196,26 +196,21 @@ values
 go
 
 
--- 41
 update TEmpleado
 set nSalario = nSalario * 1.10;
 
--- 42
 update TEmpleado
 set nSalario = nSalario * 1.20
 where nDepartamentoID = 1;
 
--- 43
 update TEmpleado
 set cEmail = 'gabriela.perez@empresa.com'
 where nEmpleadoID = 1;
 
--- 44
 update TEmpleado
 set nCargoID = 2
 where nEmpleadoID = 1;
 
--- 45
 update TEmpleado
 set nDepartamentoID = 2
 where nEmpleadoID = 1;
@@ -224,14 +219,160 @@ update TEmpleado
 set nDepartamentoID = 3
 where nEmpleadoID = 2;
 
--- 46
 update TEmpleado
 set bActivo = 0
 where nSalario < 500;
 
--- 47
 update TProyecto
 set fechaFin = '2025-12-31'
 where ProyectoID = 1;
+
+insert into TEmpleadoProyecto(nEmpleadoID, nProyectoID)
+values(1,3);
+
+delete from TEmpleado
+where cNIF = 1016;
+
+delete from TEmpleado
+where bActivo = 0;
+
+delete from TEmpleadoProyecto
+where nProyectoID = 3;
+
+delete from TProyecto
+where ProyectoID = 3;
+
+delete from TEmpleadoProyecto
+where nEmpleadoID = 1;
+
+delete from TDepartamento
+where nDepartamentoID = 5
+and nDepartamentoID not in (
+	select nDepartamentoID
+	from TEmpleado
+);
+
+select *
+from TEmpleado
+order by cApellido;
+
+select *
+from TEmpleado
+where nSalario > 1000;
+
+select *
+from TEmpleado
+where bActivo = 1;
+
+select *
+from TEmpleado
+where year(dFechaContratacion) = year(getdate());
+
+select e.cNombre, e.cApellido, d.cNombreDepartamento
+from TEmpleado e
+inner join TDepartamento d
+on e.nDepartamentoID = d.nDepartamentoID;
+
+select e.cNombre, e.cApellido, c.cNombreCargo
+from TEmpleado e
+inner join TCargo c
+on e.nCargoID = c.nCargoID;
+
+select e.cNombre, e.cApellido, p.cNombreProyecto
+from TEmpleado e
+inner join TEmpleadoProyecto ep
+on e.nEmpleadoID = ep.nEmpleadoID
+inner join TProyecto p
+on ep.nProyectoID = p.ProyectoID;
+
+select d.cNombreDepartamento, count(*) as CantidadEmpleados
+from TEmpleado e
+inner join TDepartamento d
+on e.nDepartamentoID = d.nDepartamentoID
+group by d.cNombreDepartamento;
+
+select d.cNombreDepartamento, avg(nSalario) as SalarioPromedio
+from TEmpleado e
+inner join TDepartamento d
+on e.nDepartamentoID = d.nDepartamentoID
+group by d.cNombreDepartamento;
+
+select d.cNombreDepartamento,
+max(nSalario) as SalarioMaximo,
+min(nSalario) as SalarioMinimo
+from TEmpleado e
+inner join TDepartamento d
+on e.nDepartamentoID = d.nDepartamentoID
+group by d.cNombreDepartamento;
+
+select p.cNombreProyecto, count(*) as CantidadEmpleados
+from TEmpleadoProyecto ep
+inner join TProyecto p
+on ep.nProyectoID = p.ProyectoID
+group by p.cNombreProyecto
+having count(*) > 2;
+
+select *
+from TEmpleado
+where cApellido like 'G%';
+
+select *
+from TEmpleado
+order by nSalario desc;
+
+select top 3 *
+from TEmpleado
+order by nSalario desc;
+
+select *
+from TEmpleado
+where nEdad between 25 and 40;
+
+select count(*) as TotalActivos
+from TEmpleado
+where bActivo = 1;
+
+select count(*) as TotalProyectos
+from TProyecto;
+
+alter table TEmpleado
+drop constraint chk_edad;
+
+alter table TEmpleado
+drop constraint uq_email;
+
+	alter table TEmpleado
+add constraint chk_edad
+check(nEdad between 18 and 65);
+
+alter table TEmpleado
+add constraint uq_email
+unique(cEmail);
+
+drop table TEmpleadoProyecto;
+
+drop table TProyecto;
+
+drop table TEmpleado;
+
+drop table TCargo;
+
+drop table TDepartamento;
+
+drop table TSucursal;
+
+use master;
+go
+
+drop database EmpresaSQL;
+go
+
+
+
+
+
+
+
+
 
 
