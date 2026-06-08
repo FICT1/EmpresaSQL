@@ -39,7 +39,7 @@ create table TEmpleado(
 	)
 	go
 
-	create table Tproyecto(
+	create table TProyecto(
 	ProyectoID int primary key identity(1,1),
 	cNombreProyecto varchar(50) not null constraint nombre_proyecto unique,
 	fechaInicio date not null default getdate(),
@@ -49,6 +49,71 @@ create table TEmpleado(
 	go
 
 	create table TEmpleadoProyecto(
+	nEmpleadoID int not null,
+	nProyectoID int not null,
+	constraint pk_empleado_proyecto primary key(nEmpleadoID, nProyectoID),
+	constraint fk_empleado_proyecto_empleado foreign key(nEmpleadoID) references TEmpleado(nEmpleadoID),
+	constraint fk_empleado_proyecto_proyecto foreign key(nProyectoID) references TProyecto(ProyectoID)
+
+	)
+	go
+
+	alter table TEmpleado
+	add cEmail varchar(100);
+
+	alter table TEmpleado
+	add cTelefono varchar(15);
+
+	alter table TEmpleado
+	alter column cNombre varchar(100) not null;
+
+	alter table TEmpleado
+	alter column cApellido varchar(100) not null;
+
+	alter table TEmpleado
+	add cDireccion varchar(200);
+
+	alter table TEmpleado
+	add nEdad int;
+
+	alter table TEmpleado
+	add constraint chk_edad
+	check(nEdad between 18 and 65);
+
+	alter table TEmpleado
+	add constraint uq_email
+	unique(cEmail);
+
+	alter table TEmpleado
+	add bActivo bit
+	constraint df_activo default 1;
+
+	alter table TEmpleado
+	drop column cDireccion;
+
+	alter table TEmpleado
+	alter column cTelefono varchar(20);
+
+	alter table TEmpleado
+	add cGenero char(1);
+
+	alter table TEmpleado
+	add constraint chk_genero
+	check(cGenero in ('M','F'));
+
+	alter table TEmpleado
+	add dFechaNacimiento date;
+
+	create table TSucursal(
+		nSucursalID int primary key identity(1,1),
+		cNombreSucursal varchar(100) not null,
+		cDireccion varchar(200),
+		cTelefono varchar(20),
+	)
+
+	go
+
+
 
 
 
