@@ -39,7 +39,16 @@ create table TEmpleado(
 	)
 	go
 
+	create table Tproyecto(
+	ProyectoID int primary key identity(1,1),
+	cNombreProyecto varchar(50) not null constraint nombre_proyecto unique,
+	fechaInicio date not null default getdate(),
+	fechaFin date not null default getdate()
+	)
 
+	go
+
+	create table TEmpleadoProyecto(
 
 
 
