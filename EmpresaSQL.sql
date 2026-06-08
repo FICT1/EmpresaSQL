@@ -1,7 +1,7 @@
 if not exists(
-select name from sys.databases where name = 'EmpresaSQL')
+select name from sys.databases where name = 'EmpresaSQL'
 )
-begin 
+BEGIN
 
 CREATE DATABASE EmpresaSQL
 END
@@ -9,11 +9,10 @@ END
 use EmpresaSQL
 go
 
-drop table if exists TDepartamento;
-drop table if exists TCargo;
 drop table if exists TEmpleadoProyecto;
 drop table if exists TProyecto;
 drop table if exists TEmpleado;
+drop table if exists TSucursal;
 drop table if exists TCargo;
 drop table if exists TDepartamento;
 
@@ -195,6 +194,16 @@ values
 (1016, 'Antonio', 'Vargas', 4, 2, 1100);
 go
 
+begin try
+	insert into TEmpleado
+	(cNIF, cNombre, cApellido, nDepartamentoID, nCargoID, nSalario)
+	values
+	(2000, 'Prueba', 'Error', 1, 1, -500);
+end try
+begin catch
+	print 'Error por restricción CHECK: salario inválido';
+end catch
+
 
 update TEmpleado
 set nSalario = nSalario * 1.10;
@@ -251,6 +260,18 @@ and nDepartamentoID not in (
 	select nDepartamentoID
 	from TEmpleado
 );
+
+update TEmpleado set nEdad = 30 where nEmpleadoID = 1;
+update TEmpleado set nEdad = 35 where nEmpleadoID = 2;
+update TEmpleado set nEdad = 28 where nEmpleadoID = 3;
+update TEmpleado set nEdad = 45 where nEmpleadoID = 4;
+update TEmpleado set nEdad = 38 where nEmpleadoID = 5;
+
+update TEmpleado set cGenero = 'F' where nEmpleadoID = 1;
+update TEmpleado set cGenero = 'M' where nEmpleadoID = 2;
+update TEmpleado set cGenero = 'M' where nEmpleadoID = 3;
+update TEmpleado set cGenero = 'M' where nEmpleadoID = 4;
+update TEmpleado set cGenero = 'M' where nEmpleadoID = 5;
 
 select *
 from TEmpleado
@@ -355,11 +376,11 @@ drop table TProyecto;
 
 drop table TEmpleado;
 
+drop table TSucursal;
+
 drop table TCargo;
 
 drop table TDepartamento;
-
-drop table TSucursal;
 
 use master;
 go
