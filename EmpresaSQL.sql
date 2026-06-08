@@ -1,14 +1,15 @@
 if not exists(
-select name from sys.databases where name = 'EmpresaSQL'
+	select name
+	from sys.databases
+	where name = 'EmpresaSQL'
 )
-BEGIN
-
-CREATE DATABASE EmpresaSQL
-END
-
-use EmpresaSQL
+begin
+	create database EmpresaSQL;
+end
 go
 
+use EmpresaSQL;
+go
 drop table if exists TEmpleadoProyecto;
 drop table if exists TProyecto;
 drop table if exists TEmpleado;
@@ -27,7 +28,7 @@ create table TCargo(
 	nCargoID int primary key identity(1,1),
 	cNombreCargo varchar(50) not null constraint nombre_cargo unique
 )
-
+go
 create table TEmpleado(
 	nEmpleadoID int primary key identity(1,1),
 	cNIF int constraint nif unique,
@@ -239,6 +240,13 @@ where ProyectoID = 1;
 insert into TEmpleadoProyecto(nEmpleadoID, nProyectoID)
 values(1,3);
 
+delete from TEmpleadoProyecto
+where nEmpleadoID = (
+	select nEmpleadoID
+	from TEmpleado
+	where cNIF = 1016
+);
+
 delete from TEmpleado
 where cNIF = 1016;
 
@@ -385,8 +393,14 @@ drop table TDepartamento;
 use master;
 go
 
+alter database EmpresaSQL
+set single_user with rollback immediate;
+go
+
 drop database EmpresaSQL;
 go
+
+
 
 
 
