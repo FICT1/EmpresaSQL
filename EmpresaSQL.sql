@@ -196,14 +196,42 @@ values
 go
 
 
+-- 41
+update TEmpleado
+set nSalario = nSalario * 1.10;
 
+-- 42
+update TEmpleado
+set nSalario = nSalario * 1.20
+where nDepartamentoID = 1;
 
+-- 43
+update TEmpleado
+set cEmail = 'gabriela.perez@empresa.com'
+where nEmpleadoID = 1;
 
+-- 44
+update TEmpleado
+set nCargoID = 2
+where nEmpleadoID = 1;
 
+-- 45
+update TEmpleado
+set nDepartamentoID = 2
+where nEmpleadoID = 1;
 
+update TEmpleado
+set nDepartamentoID = 3
+where nEmpleadoID = 2;
 
+-- 46
+update TEmpleado
+set bActivo = 0
+where nSalario < 500;
 
-
-
+-- 47
+update TProyecto
+set fechaFin = '2025-12-31'
+where ProyectoID = 1;
 
 
