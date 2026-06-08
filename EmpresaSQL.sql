@@ -113,6 +113,38 @@ create table TEmpleado(
 
 	go
 
+insert into TDepartamento(cNombreDepartamento)
+values ('Managua'),
+       ('Masaya'),
+       ('Granada'),
+       ('Leon'),
+       ('Chontales');
+go
+
+insert into TCargo(cNombreCargo)
+values ('Gerente'),
+       ('Analista'),
+       ('Desarrollador'),
+       ('Soporte'),
+       ('Recursos Humanos');
+go
+
+	insert into TEmpleado(cNIF, cNombre, cApellido, nDepartamentoID, nCargoID, nSalario) values
+(1001, 'Gabriela', 'Perez', 1, 1, 1500),
+(1002, 'Richard', 'Diaz', 2, 2, 1200),
+(1003, 'Caleb', 'Amaya', 3, 3, 1000),
+(1004, 'Elvis', 'Gonzalez', 4, 4, 900),
+(1005, 'Luis', 'Aburto', 5, 5, 1100),
+(1006, 'Genesis', 'Salazar', 1, 2, 1300),
+(1007, 'Giselle', 'Abigail', 2, 3, 950),
+(1008, 'Diego', 'Artola', 3, 4, 850),
+(1009, 'Linfeng', 'Ke', 4, 5, 1050),
+(1010, 'Gabriela', 'Macfield', 5, 1, 1600);
+go
+
+
+
+
 
 
 
