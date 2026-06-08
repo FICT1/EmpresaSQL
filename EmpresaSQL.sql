@@ -20,15 +20,28 @@ create table TDepartamento(
 go 
 
 create table TCargo(
+	nCargoID int primary key identity(1,1),
+	cNombreCargo varchar(50) not null constraint nombre_cargo unique
+)
+
+create table TEmpleado(
 	nEmpleadoID int primary key identity(1,1),
 	cNIF int constraint nif unique,
 	cNombre varchar(50) not null,
 	cApellido varchar(50) not null,
 	nDepartamentoID int not null,
 	nCargoID int not null,
-	dFechaContratacion date not null,
+	dFechaContratacion date not null default getdate(),
 	nSalario int check(nSalario > 300) not null,
+	constraint fk_empleado_departamento foreign key(nDepartamentoID) references TDepartamento(nDepartamentoID),
+	constraint fk_empleado_cargo foreign key(nCargoID) references TCargo(nCargoID)
+		
 	)
 	go
+
+
+
+
+
 
 
