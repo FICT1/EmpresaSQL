@@ -44,6 +44,36 @@ create table TEmpleado(
 	)
 	go
 
+	create table TCliente(
+	nClienteID int primary key identity(1,1),
+	cCedula varchar(20) not null unique,
+	cNombre varchar(100) not null,
+	cApellido varchar(100) not null,
+	cTelefono varchar(20),
+	cEmail varchar(100) unique,
+	cDireccion varchar(200),
+	dFechaRegistro date not null default getdate(),
+	bActivo bit not null default 1
+	);
+	go
+
+	create table TVenta(
+	nVentaID int primary key identity(1,1),
+	nClienteID int not null,
+	nEmpleadoID int not null,
+	dFechaVenta date not null default getdate(),
+	nMonto decimal(10,2) not null check(nMonto > 0),
+
+	constraint fk_venta_cliente
+	foreign key(nClienteID)
+	references TCliente(nClienteID),
+
+	constraint fk_venta_empleado
+	foreign key(nEmpleadoID)
+	references TEmpleado(nEmpleadoID)
+);
+go
+
 	create table TProyecto(
 	ProyectoID int primary key identity(1,1),
 	cNombreProyecto varchar(50) not null constraint nombre_proyecto unique,
@@ -145,6 +175,87 @@ go
 (1008, 'Diego', 'Artola', 3, 4, 850),
 (1009, 'Linfeng', 'Ke', 4, 5, 1050),
 (1010, 'Gabriela', 'Macfield', 5, 1, 1600);
+go
+
+
+insert into TCliente
+(cCedula,cNombre,cApellido,cTelefono,cEmail,cDireccion)
+values
+('001','Juan','Lopez','88880001','juan1@gmail.com','Managua'),
+('002','Maria','Perez','88880002','maria2@gmail.com','Masaya'),
+('003','Carlos','Ruiz','88880003','carlos3@gmail.com','Leon'),
+('004','Ana','Torres','88880004','ana4@gmail.com','Granada'),
+('005','Pedro','Gomez','88880005','pedro5@gmail.com','Managua'),
+('006','Luisa','Diaz','88880006','luisa6@gmail.com','Masaya'),
+('007','Jose','Castro','88880007','jose7@gmail.com','Leon'),
+('008','Karla','Mendez','88880008','karla8@gmail.com','Chinandega'),
+('009','David','Rojas','88880009','david9@gmail.com','Esteli'),
+('010','Marta','Silva','88880010','marta10@gmail.com','Granada'),
+('011','Kevin','Vega','88880011','kevin11@gmail.com','Managua'),
+('012','Sofia','Morales','88880012','sofia12@gmail.com','Masaya'),
+('013','Andres','Luna','88880013','andres13@gmail.com','Leon'),
+('014','Daniela','Flores','88880014','daniela14@gmail.com','Granada'),
+('015','Roberto','Herrera','88880015','roberto15@gmail.com','Managua'),
+('016','Camila','Navarro','88880016','camila16@gmail.com','Masaya'),
+('017','Jorge','Acosta','88880017','jorge17@gmail.com','Leon'),
+('018','Valeria','Pineda','88880018','valeria18@gmail.com','Esteli'),
+('019','Fernando','Cruz','88880019','fernando19@gmail.com','Chontales'),
+('020','Gabriela','Molina','88880020','gabriela20@gmail.com','Managua');
+go
+
+
+insert into TVenta(nClienteID,nEmpleadoID,dFechaVenta,nMonto)
+values
+(1,1,'2025-01-10',200),
+(2,2,'2025-01-12',300),
+(3,3,'2025-01-15',150),
+(4,4,'2025-01-18',450),
+(5,5,'2025-01-20',500),
+(6,6,'2025-02-01',250),
+(7,7,'2025-02-03',600),
+(8,8,'2025-02-05',700),
+(9,9,'2025-02-08',320),
+(10,10,'2025-02-10',280),
+(11,1,'2025-02-12',900),
+(12,2,'2025-02-15',350),
+(13,3,'2025-02-18',410),
+(14,4,'2025-02-20',800),
+(15,5,'2025-03-01',230),
+(16,6,'2025-03-03',260),
+(17,7,'2025-03-05',310),
+(18,8,'2025-03-08',720),
+(19,9,'2025-03-10',560),
+(20,10,'2025-03-12',490),
+(1,1,'2025-03-15',100),
+(2,2,'2025-03-18',200),
+(3,3,'2025-03-20',300),
+(4,4,'2025-03-22',400),
+(5,5,'2025-03-24',500),
+(6,6,'2025-04-01',600),
+(7,7,'2025-04-03',700),
+(8,8,'2025-04-05',800),
+(9,9,'2025-04-08',900),
+(10,10,'2025-04-10',1000),
+(11,1,'2025-04-12',150),
+(12,2,'2025-04-14',250),
+(13,3,'2025-04-16',350),
+(14,4,'2025-04-18',450),
+(15,5,'2025-04-20',550),
+(16,6,'2025-05-01',650),
+(17,7,'2025-05-03',750),
+(18,8,'2025-05-05',850),
+(19,9,'2025-05-08',950),
+(20,10,'2025-05-10',1050),
+(1,1,'2025-05-12',200),
+(2,2,'2025-05-14',300),
+(3,3,'2025-05-16',400),
+(4,4,'2025-05-18',500),
+(5,5,'2025-05-20',600),
+(6,6,'2025-05-22',700),
+(7,7,'2025-05-24',800),
+(8,8,'2025-05-26',900),
+(9,9,'2025-05-28',1000),
+(10,10,'2025-05-30',1100);
 go
 
 	insert into TProyecto(cNombreProyecto, fechaInicio, fechaFin) values
@@ -399,15 +510,5 @@ go
 
 drop database EmpresaSQL;
 go
-
-
-
-
-
-
-
-
-
-
 
 
