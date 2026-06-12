@@ -348,6 +348,10 @@ update TProyecto
 set fechaFin = '2025-12-31'
 where ProyectoID = 1;
 
+update TVenta
+set nMonto = nMonto * 1.10
+where nMonto >= 800;
+
 insert into TEmpleadoProyecto(nEmpleadoID, nProyectoID)
 values(1,3);
 
@@ -378,6 +382,12 @@ where nDepartamentoID = 5
 and nDepartamentoID not in (
 	select nDepartamentoID
 	from TEmpleado
+);
+
+delete from TCliente
+where nClienteID not in(
+	select distinct nClienteID
+	from TVenta
 );
 
 update TEmpleado set nEdad = 30 where nEmpleadoID = 1;
@@ -474,6 +484,49 @@ where bActivo = 1;
 
 select count(*) as TotalProyectos
 from TProyecto;
+
+
+select top 5
+	c.cNombre,
+	c.cApellido,
+	sum(v.nMonto) as TotalComprado
+from TCliente c
+inner join TVenta v
+on c.nClienteID = v.nClienteID
+group by c.cNombre,c.cApellido
+order by TotalComprado desc;
+
+
+select
+	month(dFechaVenta) as Mes,
+	sum(nMonto) as TotalVentas
+from TVenta
+group by month(dFechaVenta)
+order by Mes;
+
+
+select
+	c.cNombre,
+	c.cApellido,
+	avg(v.nMonto) as PromedioCompras
+from TCliente c
+inner join TVenta v
+on c.nClienteID = v.nClienteID
+group by c.cNombre,c.cApellido;
+
+
+select
+	v.nVentaID,
+	c.cNombre + ' ' + c.cApellido as Cliente,
+	e.cNombre + ' ' + e.cApellido as Empleado,
+	v.dFechaVenta,
+	v.nMonto
+from TVenta v
+inner join TCliente c
+	on v.nClienteID = c.nClienteID
+inner join TEmpleado e
+	on v.nEmpleadoID = e.nEmpleadoID
+order by v.nVentaID;
 
 alter table TEmpleado
 drop constraint chk_edad;
